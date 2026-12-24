@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico?v=2" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
-<meta name="description" content="PS Satchith - final-year Integrated MSc Physics student moving from ab initio simulation into quantum computing, interested in quantum algorithms and quantum optimization for many-body problems in quantum chemistry." />
+<meta name="description" content="PS Satchith - final-year Integrated MSc Physics student working on electronic structure simulation and photonic quantum computing, interested in quantum algorithms and quantum optimization for many-body problems." />
  
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +81,7 @@
   .nav-links{display:flex;gap:26px;align-items:center;}
   .nav-links a{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.03em;color:var(--muted);transition:color .2s ease;}
   .nav-links a:hover{color:var(--accent);}
-  .nav-links .ext{color:var(--ink);}
+  .nav-links .ext{color:var(--ink);white-space:nowrap;}
   @media(max-width:640px){ .nav-links{gap:16px;} .nav-links a:not(.ext){display:none;} }
 
   /* ---------- eyebrow ---------- */
@@ -209,10 +209,10 @@
     <div class="nav-links">
       <a href="#focus">focus</a>
       <a href="#work">work</a>
+      <a href="#teaching">teaching</a>
       <a href="#pubs">talks</a>
       <a href="#certs">courses</a>
       <a href="#skills">skills</a>
-      <!-- TODO: replace with your CV PDF filename once uploaded to the repo -->
       <a class="ext" href="CV.pdf">CV ↗</a>
     </div>
   </div>
@@ -223,9 +223,9 @@
   <div class="wrap">
     <div class="hero-inner reveal">
       <h1 class="name">PS&nbsp;<span class="em">Satchith</span></h1>
-      <p class="role">Quantum Algorithms · Quantum Simulation · Machine Learning</p>
+      <p class="role">Electronic Structure · Photonic Quantum Computing · Quantum Algorithms</p>
       <p class="lede">
-        Hey there! I'm a final-year Integrated MSc Physics student at Amrita, and most of what I do comes down to one question: how do you actually compute what a <b>quantum system</b> will do? My thesis uses <b>ab initio molecular dynamics</b> and <b>machine-learned potentials</b>, and its weakest link, electron correlation, is what drew me to <b>quantum algorithms</b> and <b>quantum optimization</b> for many-body problems in quantum chemistry.
+        I'm a final-year Integrated MSc Physics student at Amrita Vishwa Vidyapeetham, Coimbatore. In my thesis, I use <b>ab initio molecular dynamics</b> and <b>machine-learned potentials</b> to study how lithium and sodium ions share a solvent. Most of the computing time goes into the electronic structure. That got me interested in <b>quantum algorithms</b> and <b>quantum optimization</b>, and in how well they work on real devices.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:ps.satchith@gmail.com">Email <span class="ar">↗</span></a>
@@ -244,7 +244,7 @@
     <h2 class="section-head reveal">Focus &amp; interests</h2>
     <div class="focus-list reveal">
       <div class="focus-item"><span class="n">01</span><p>Quantum algorithms and quantum optimization</p></div>
-      <div class="focus-item"><span class="n">02</span><p>Quantum simulation of many-body systems</p></div>
+      <div class="focus-item"><span class="n">02</span><p>Electronic structure and many-body systems</p></div>
       <div class="focus-item"><span class="n">03</span><p>Machine learning for physical systems</p></div>
       <div class="focus-item"><span class="n">04</span><p>Photonic quantum computing and quantum information</p></div>
     </div>
@@ -263,10 +263,12 @@
         <h3>MSc thesis: first-principles and machine-learned simulation of mixed Li/Na-TFSI in 1,2-dimethoxyethane</h3>
         <p class="sub">under Dr. Suman Das (GITAM) and Dr. Prema P (Amrita) · AIMD · MLIP · HPC</p>
         <ul>
-          <li>Ab initio molecular dynamics (CP2K, PBE-D3) of five Li/Na compositions in 640-atom cells, about 50 ps per run, on an HPC cluster.</li>
-          <li>Python/MDAnalysis analysis: radial distribution functions, coordination, ion pairing, anion conformers, vibrational spectra and diffusion; 3D spatial distributions in TRAVIS.</li>
-          <li>Found near-additive first-shell solvation, with distinct Li⁺ and Na⁺ pairing mechanisms.</li>
-          <li>Trained a MACE machine-learned interatomic potential on the AIMD data; larger-scale LAMMPS simulations in progress. Manuscript in preparation for journal submission.</li>
+          <li>Ran ab initio molecular dynamics in CP2K (PBE-D3) for five Li/Na compositions of 640 atoms each, with about 50 ps per composition, on an HPC cluster.</li>
+          <li>Wrote the analysis code in Python with MDAnalysis: radial distribution functions, coordination, ion pairing, anion conformers and vibrational spectra. Computed 3D spatial distributions in TRAVIS.</li>
+          <li>Found that Li⁺ and Na⁺ largely keep their usual solvation shells. On binding an anion, Li⁺ tends to lose a solvent oxygen, while Na⁺ can bind it without losing one.</li>
+          <li>Trained MACE interatomic potentials on the CP2K forces, and traced large sodium errors to the numerical grid used for the reference forces.</li>
+          <li>Recalculated 400 configurations on a finer grid and retrained the model. The sodium force RMSE against these forces fell from 62 to 42 meV/Å.</li>
+          <li>Ran all five compositions with a MACE model in LAMMPS and compared the results with the original trajectories. Manuscript in preparation.</li>
         </ul>
         <div class="tools">CP2K · MACE (PyTorch) · LAMMPS · Python · MDAnalysis · TRAVIS · VMD · Linux / SLURM</div>
       </div>
@@ -275,35 +277,13 @@
     <div class="entry reveal">
       <div class="meta">Apr – Jun 2025</div>
       <div>
-        <h3>Summer Research Fellow - IAS·INSA·NASI Joint Academies</h3>
+        <h3>Summer Research Fellow - IASc-INSA-NASI Joint Academies</h3>
         <p class="sub">under Dr. Atanu Bhattacharya, GITAM, Visakhapatnam · photonic quantum computing</p>
         <ul>
           <li>Project: <em>Foundations and Applications of Photonic Qubits - Implementing Quantum Algorithms using Linear Optical Quantum Computing.</em></li>
-          <li>Worked through the classical-to-quantum optics transition (beam-splitter transformations, Hong-Ou-Mandel interference, second-order correlations); simulated the Deutsch algorithm using polarisation and path encoding.</li>
-          <li>Designed an optical circuit from SPDC sources and linear-optical components for initialising a two-qubit Gaussian state, based on a proposal from Dr. Bhattacharya's group.</li>
+          <li>Simulated Deutsch's algorithm with a single photon, using polarisation and path as the two qubits. Studied beam-splitter transformations, Hong-Ou-Mandel interference and second-order correlations.</li>
+          <li>Designed a linear optical circuit with SPDC photon sources for two-qubit state preparation, based on a proposal from Dr. Bhattacharya's group.</li>
           <li>Competitive national fellowship awarded jointly by the three Indian science academies.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry reveal">
-      <div class="meta">Jul – Oct 2026</div>
-      <div>
-        <h3>Teaching Assistant - NPTEL, Time Dependent Quantum Chemistry</h3>
-        <p class="sub">IISc Bangalore · teaching</p>
-        <ul>
-          <li>Teaching assistant for the national online certification course offered by the Indian Institute of Science; supported learners with course concepts and assignments.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="entry reveal">
-      <div class="meta">Jul – Sep 2025</div>
-      <div>
-        <h3>Mentor - REYES 2025 Mentorship Programme, UC Berkeley</h3>
-        <p class="sub">mentoring · photonic quantum computing</p>
-        <ul>
-          <li>Mentored two students from beam splitters and single-photon interference up to linear-optical quantum gates; wrote the pedagogical report <em>Foundations of Photonic Quantum Computing</em> as our shared reference.</li>
         </ul>
       </div>
     </div>
@@ -314,7 +294,7 @@
         <h3>Ab initio molecular dynamics of aqueous sodium perchlorate</h3>
         <p class="sub">CP2K · DFT-based AIMD</p>
         <ul>
-          <li>Simulated aqueous NaClO₄ with AIMD to study Na⁺ solvation structure, water hydrogen bonding and short-time dynamics; computed diffusion from the trajectories with my own Python scripts.</li>
+          <li>Simulated aqueous NaClO₄ in CP2K and wrote Python scripts to analyse Na⁺ solvation, water hydrogen bonding and short-time motion.</li>
         </ul>
         <div class="tools">CP2K · Python</div>
       </div>
@@ -323,11 +303,41 @@
     <div class="entry reveal">
       <div class="meta">2025</div>
       <div>
-        <h3>Working model of LIGO</h3>
-        <p class="sub">interferometry · signal processing</p>
+        <h3>Working model of a LIGO-type interferometer</h3>
+        <p class="sub">team project · interferometry · signal processing</p>
         <ul>
-          <li>Built a Michelson interferometer with Fabry-Pérot arm cavities; acquired phototransistor signals via Arduino and recovered "strain vs. time" using band-pass filtering and FFTs in Python.</li>
+          <li>Helped build and align a Michelson interferometer with Fabry-Pérot arm cavities. Recorded the phototransistor signal with an Arduino and analysed it in Python using band-pass filtering and FFTs.</li>
           <li>Physics Category Prize, SCIVIO 2025 (university science fest).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEACHING ================= -->
+<section id="teaching">
+  <div class="wrap">
+    <p class="eyebrow reveal">teaching</p>
+    <h2 class="section-head reveal">Teaching &amp; mentoring</h2>
+
+    <div class="entry reveal">
+      <div class="meta">Jul – Oct 2026</div>
+      <div>
+        <h3>Teaching Assistant - NPTEL, Time Dependent Quantum Chemistry</h3>
+        <p class="sub">IISc Bangalore · teaching</p>
+        <ul>
+          <li>Helped learners on this national online course with questions about the material and assignments.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry reveal">
+      <div class="meta">Jul – Sep 2025</div>
+      <div>
+        <h3>Mentor - REYES 2025 Mentorship Programme, UC Berkeley</h3>
+        <p class="sub">mentoring · photonic quantum computing</p>
+        <ul>
+          <li>Mentored two students from single-photon interference up to linear optical quantum gates. Wrote the report <em>Foundations of Photonic Quantum Computing</em> as our shared reference.</li>
         </ul>
       </div>
     </div>
@@ -342,18 +352,18 @@
     <div class="reveal">
       <div class="pub">
         <span class="kind">Poster · accepted</span>
-        <p>Poster on my thesis work: mixed Li/Na-TFSI in 1,2-dimethoxyethane.
+        <p>Composition-Resolved Ab Initio Molecular Dynamics Study of Li/Na-TFSI Solvation Structure and Transport in Dimethoxyethane Mixtures.
            <span class="venue">EESTER 2027, IIT Madras, 11-14 January 2027.</span></p>
-      </div>
-      <div class="pub">
-        <span class="kind">Abstract · accepted</span>
-        <p>Abstract on my thesis work.
-           <span class="venue">MOLMATTER 2026, IIT Madras.</span></p>
       </div>
       <div class="pub">
         <span class="kind">Poster</span>
         <p>Ab Initio Molecular Dynamics Study of Sodium Perchlorate in Water.
            <span class="venue">GITAM Chemistry Conference, February 2026.</span></p>
+      </div>
+      <div class="pub">
+        <span class="kind">Abstract · accepted, not presented</span>
+        <p>Abstract on my thesis work.
+           <span class="venue">MOLMATTER 2026, IIT Madras.</span></p>
       </div>
       <!-- TODO: add journal papers as they are published -->
     </div>
@@ -369,7 +379,6 @@
       <div class="pub"><span class="kind">NPTEL · 2024</span><p><a href="https://archive.nptel.ac.in/content/noc/NOC24/SEM2/Ecertificates/106/noc24-cs67/Course/NPTEL24CS67S14370014402713064.pdf" target="_blank" rel="noopener">Introduction to Quantum Computing: Quantum Algorithms and Qiskit ↗</a></p></div>
       <div class="pub"><span class="kind">IBM · 2025</span><p><a href="https://www.credly.com/badges/4b4e2d2e-39d1-42d7-a3bd-3398f355b6fd/public_url" target="_blank" rel="noopener">Basics of Quantum Information ↗</a></p></div>
       <div class="pub"><span class="kind">I-HUB QTF, IISER Pune · 2025</span><p><a href="https://drive.google.com/file/d/1UftRT4UT8r6sAgJU5zkghW-FRdWno92-/view?usp=sharing" target="_blank" rel="noopener">Introductory Course on Quantum Computing ↗</a></p></div>
-      <div class="pub"><span class="kind">Workshop · 2024</span><p>International Workshop on Theoretical Physics (IWTP-2024), Amrita, April 2024</p></div>
       <div class="pub"><span class="kind">Workshop · 2023</span><p>Pravega Astrophysics Workshop, IISc Bangalore, November 2023</p></div>
     </div>
   </div>
@@ -381,9 +390,9 @@
     <p class="eyebrow reveal">toolkit</p>
     <h2 class="section-head reveal">Technical skills</h2>
     <div class="skills reveal">
-      <div class="skill"><h4>Simulation</h4><p>CP2K (DFT-based AIMD) · MACE machine-learned potentials · LAMMPS · TRAVIS · VMD</p></div>
+      <div class="skill"><h4>Quantum computing</h4><p>Linear optical circuits · polarisation and path encoding · introductory Qiskit and PennyLane</p></div>
+      <div class="skill"><h4>Simulation</h4><p>CP2K (DFT-based AIMD) · MACE machine-learned potentials · LAMMPS (basics) · TRAVIS · VMD</p></div>
       <div class="skill"><h4>Programming</h4><p>Python (NumPy, SciPy, Pandas, Matplotlib, MDAnalysis, PyTorch basics) · Bash</p></div>
-      <div class="skill"><h4>Quantum computing</h4><p>Qiskit at an introductory level; currently learning algorithm implementation</p></div>
       <div class="skill"><h4>HPC &amp; tools</h4><p>Linux · SLURM · GPU training · LaTeX · OriginLab</p></div>
     </div>
   </div>
@@ -403,6 +412,19 @@
         Condensed Matter Physics · Atomic &amp; Molecular Spectroscopy · Electrodynamics · Mathematical Physics I &amp; II ·
         Introduction to Computational Physics · Introduction to Machine Learning · Scientific Computing using Python.
       </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEYOND PHYSICS ================= -->
+<section id="beyond">
+  <div class="wrap">
+    <p class="eyebrow reveal">beyond physics</p>
+    <h2 class="section-head reveal">Interests &amp; languages</h2>
+    <div class="reveal">
+      <div class="pub"><span class="kind">Indian Knowledge Systems</span><p>I study the mathematics of the Sulbasutras. My focus is the syenaciti, a falcon-shaped fire altar built in five layers of 200 bricks each.</p></div>
+      <div class="pub"><span class="kind">Carnatic music</span><p>I represented my university in the 38th AIU South-Zone Inter-University Group Music competition, where our team placed fifth.</p></div>
+      <div class="pub"><span class="kind">Languages</span><p>Malayalam (native) · English (academic and teaching language) · Tamil (fluent speaking, basic reading and writing) · Hindi (intermediate) · German (beginner)</p></div>
     </div>
   </div>
 </section>
